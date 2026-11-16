@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join a room - CricVeriyan</title>
+<meta name="description" content="An invitation to a CricVeriyan room. Open the app, or get it on Google Play.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top">
+<div class="wrap">
+<p class="brand"><a href="../index.html">CricVeriyan</a></p>
+</div>
+</header>
+<main id="main" class="wrap">
+<h1>Join a room</h1>
+<p class="lead">You are invited to play a CricVeriyan round together. Only friends of the host can join.</p>
+<p>Room code: <strong id="code" class="code">in your message</strong></p>
+<p><a id="open" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Open in the app</a></p>
+<p><a id="play" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Get it on Google Play</a></p>
+<h2>How to join</h2>
+<ol>
+<li>Install CricVeriyan from Google Play and sign in with Google.</li>
+<li>Become friends with the host in the app (Friends, Add a friend, their nickname).</li>
+<li>Tap Play together, then Join with code, and type the room code.</li>
+</ol>
+<p class="note">A room lives a few minutes. If it has started or closed, ask the host for a new code.</p>
+</main>
+<footer class="foot">
+<div class="wrap">
+<p>This page sets no cookies and loads nothing from other sites. One small script on this page reads the room code from the address to show it and to put it in the two buttons; it sends nothing anywhere. The code goes to Google Play only if you tap Get it on Google Play, so the app can show the code after the install.</p>
+<p><a href="../privacy.html">Privacy policy</a></p>
+</div>
+</footer>
+<script>
+(function () {
+  var m = /[?&]code=([^&#]*)/.exec(location.search);
+  var code = m ? decodeURIComponent(m[1]).toUpperCase() : "";
+  if (!/^[2-9A-HJKMNP-Z]{6}$/.test(code)) return;
+  var pkg = "app.statveriyan.stats";
+  var referrer = "utm_source=cricveriyan&utm_medium=room_invite&room=" + code.toLowerCase();
+  document.getElementById("code").textContent = code;
+  document.getElementById("play").href =
+    "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
+  document.getElementById("open").href =
+    "intent://vinovish2026.github.io/join/?code=" + code + "#Intent;scheme=https;package=" + pkg + ";end";
+})();
+</script>
+</body>
+</html>
