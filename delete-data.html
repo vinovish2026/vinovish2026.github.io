@@ -25,6 +25,9 @@
 <h1>Delete your account</h1>
 <p class="lead">This page is for the Android app <strong>CricVeriyan</strong>, published by <strong>VinoVish</strong> (the developer shown on its Google Play page). It explains how to delete your CricVeriyan account and the data saved with it, from inside the app or by e-mail, and what is deleted and what is kept.</p>
 
+<h2>If you never signed in</h2>
+<p>If you only played as a guest, you have no CricVeriyan account and nothing of yours is stored in our database, so there is nothing to delete online. To erase the progress on your phone, use <strong>Clear storage</strong> or <strong>Uninstall</strong>; <strong>Reset stats</strong> erases only your scores, streaks and history (section 5). If you started to sign in but chose <strong>Not now</strong> at the nickname step, Firebase Authentication keeps your Google sign-in record (your user ID and the details Google passed on): to delete it, sign in again, pick a nickname and follow section 1, or write to us as in section 2. Purchases are held by Google Play (section 6), and the data ads use is held by Google (section 7).</p>
+
 <h2>1. Delete your account in the app</h2>
 <ol>
 <li>Open CricVeriyan and go to <strong>Settings</strong>, then <strong>Account</strong>.</li>
@@ -59,21 +62,27 @@
 </ul>
 
 <h2>5. Data on your phone</h2>
-<p>Deleting your account does not remove what is saved on your phone, so the progress you made stays with you. To erase that too, use one of these:</p>
+<p>Deleting your account does not remove what is saved on your phone, so the progress you made stays with you. To erase that too, or to erase a guest's progress, use one of these:</p>
 <ul>
-<li><strong>Reset stats:</strong> in the app go to <strong>Settings</strong>, then <strong>Preferences</strong>, and choose <strong>Reset stats</strong>. It erases scores, streaks, history, Daily results and unfinished games (your name, avatar, preferences and Campaign progress are kept).</li>
+<li><strong>Reset stats:</strong> in the app go to <strong>Settings</strong>, then <strong>Preferences</strong>, and choose <strong>Reset stats</strong>. It erases scores, streaks, history, Daily results and unfinished games (your Runs, XP, rank, looks, name, avatar, preferences and Campaign progress are kept).</li>
 <li><strong>Clear storage:</strong> in Android, open Settings, Apps, CricVeriyan, Storage, then <strong>Clear storage</strong> (the wording differs a little between phones).</li>
 <li><strong>Uninstall</strong> the app. This also removes your win, loss and draw record against each friend, which is kept on the phone only.</li>
 </ul>
 
 <h2>6. Purchases</h2>
-<p>Purchases are recorded by Google Play, not by the app or your CricVeriyan account, and the app never sees your payment details. Deleting your account does not delete a purchase from your Google account; use <strong>Settings, Store, Restore purchases</strong> in the app to get it back on the same Google account. Questions about a payment or a refund go to Google Play.</p>
+<p>Purchases are recorded by Google Play, not by the app or your CricVeriyan account, and the app never sees your payment details. To check each purchase once, our server keeps a record of it: a fingerprint of the purchase token, the product, the result and Google's order number and purchase time, with no name, e-mail address or account. That record belongs to the purchase, not to your account, so deleting your account does not delete it; to have the records of your purchases deleted, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>. Deleting your account does not delete a purchase from your Google account; use <strong>Settings, Store, Restore purchases</strong> in the app to get it back on the same Google account. Questions about a payment or a refund go to Google Play.</p>
 
 <h2>7. Ads</h2>
 <p>The ads come from Google AdMob. We do not receive the data they use and cannot delete it. You can reset your advertising ID or opt out of ad personalisation in Android (Settings, Google, Ads), change your consent under <strong>Settings, Privacy and ad choices</strong> in the app where it appears, and manage your data in your Google account at <a href="https://myaccount.google.com" rel="noopener noreferrer">https://myaccount.google.com</a>. Buying <strong>Remove ads</strong> stops the app requesting ads.</p>
 
 <h2>8. Android backups</h2>
 <p>If you have switched on Android backup to your Google account, a copy of the app's saved data may exist there. It is separate from your CricVeriyan account. Remove it in your Google account's backup settings (Google Drive, Backups).</p>
+
+<h2>9. Crash reports and App Check</h2>
+<p>Crash reports go to Google Firebase Crashlytics and hold no account details, so deleting your account does not delete them; Google keeps them for 90 days and then starts deleting them. To stop sending them, switch off <strong>Settings, Preferences, Send crash reports</strong> in the app. App Check (Google Play Integrity) keeps nothing about you in our database.</p>
+
+<h2>10. Usage statistics</h2>
+<p>Usage statistics (if you left them on) go to Google Analytics for Firebase and are linked only to a random installation ID, not to your account, so deleting your account does not delete the ones already sent; they expire after 2 months. To stop them, switch off <strong>Settings, Preferences, Send usage statistics</strong> in the app, which also deletes what is still waiting on your phone (Reset stats and deleting your account in the app delete that too). To ask us to delete statistics already sent, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>.</p>
 
 <h2>Contact</h2>
 <p>If something here does not work for you, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>. We aim to reply within 30 days. The full details are in the <a href="privacy.html">privacy policy</a>.</p>
