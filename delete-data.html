@@ -23,7 +23,7 @@
 </header>
 <main id="main" class="wrap">
 <h1>Delete your account</h1>
-<p class="lead">This page is for the Android app <strong>CricVeriyan</strong>, published by <strong>VinoVish</strong> (the developer shown on its Google Play page). It explains how to delete your CricVeriyan account and the data saved with it, from inside the app or by e-mail, and what is deleted and what is kept.</p>
+<p class="lead">This page is for the app <strong>CricVeriyan</strong> on Android and iPhone, published by <strong>VinoVish</strong> (the developer shown on its Google Play and App Store pages). It explains how to delete your CricVeriyan account and the data saved with it, from inside the app or by e-mail, and what is deleted and what is kept.</p>
 
 <h2>If you never signed in</h2>
 <p>If you only played as a guest, you have no CricVeriyan account and nothing of yours is stored in our database, so there is nothing to delete online. To erase the progress on your phone, use <strong>Clear storage</strong> or <strong>Uninstall</strong>; <strong>Reset stats</strong> erases only your scores, streaks and history (section 5). If you started to sign in but chose <strong>Not now</strong> at the nickname step, Firebase Authentication keeps your Google sign-in record (your user ID and the details Google passed on): to delete it, sign in again, pick a nickname and follow section 1, or write to us as in section 2. Purchases are held by Google Play (section 6), and the data ads use is held by Google (section 7).</p>
@@ -32,21 +32,25 @@
 <ol>
 <li>Open CricVeriyan and go to <strong>Settings</strong>, then <strong>Account</strong>.</li>
 <li>Choose <strong>Delete account</strong>. The page shows exactly what will be deleted.</li>
-<li>Type your nickname to confirm, then sign in with Google once more when it asks (this proves it is you). You need the internet for this.</li>
+<li>Type your nickname to confirm, then confirm when it asks (this proves it is you): Google asks you to sign in once more, with an e-mail link you tap Sign in again, and with Apple on an iPhone Apple asks you to confirm. You need the internet for this.</li>
 </ol>
 <p>If it stops halfway (for example you lose the connection), the app offers <strong>Finish deleting</strong> the next time you open it, and nothing is written back to your account in the meantime.</p>
 
 <h2>2. Delete your account by e-mail</h2>
-<p>If you cannot open the app, or you have already uninstalled it, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a> from the e-mail address of the Google account you used to sign in. Use the subject <strong>Delete my CricVeriyan account</strong> and put your nickname in the message. We delete the account by hand and aim to do it within 30 days, and we will write back to confirm. You do not need to reinstall the app.</p>
+<p>If you cannot open the app, or you have already uninstalled it, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a> from the e-mail address you used to sign in (your Google account, or the address you typed for e-mail sign-in). Use the subject <strong>Delete my CricVeriyan account</strong> and put your nickname in the message. We delete the account by hand and aim to do it within 30 days, and we will write back to confirm. You do not need to reinstall the app.</p>
 
 <h2>3. What is deleted</h2>
 <ul>
-<li>Your nickname, which becomes free for anyone to use.</li>
+<li>Your nickname, which becomes free for anyone to use, and your avatar code (the short code of choices your friends and the players in your rooms could see).</li>
 <li>Your friends (on both sides of each friendship), the friend requests you sent and received, and the players you blocked. Your friends no longer see you.</li>
 <li>Your challenges, sent and received (a challenge also runs out by itself about 14 days after it was sent).</li>
 <li>Your tournaments: a running one you host is cancelled and deleted, and from the others you leave (what stays of those tables, and of a finished tournament you hosted, is listed in section 4; a tournament also runs out by itself about 60 days after it was made).</li>
+<li>Your Play together rooms: a room you host passes to another player who is still in it, and is deleted with every player's record in it only if nobody else is left (or if rooms are switched off at that moment, or the account is banned); in the other rooms your seat, your invitations and your record (nickname, avatar code, position in the round and score) are removed, whether the room is waiting, playing or finished, and a room you were watching loses your place as a watcher (user ID and nickname). In a Draft or Live auction, in another player's game your seat is replaced by an empty seat; your quick reactions are deleted too, in every room you are still in (a room you left before it started already deleted them).</li>
 <li>Your shared weekly totals for the friends board (you can also delete them at any time by switching off <strong>Share my weekly scores</strong>).</li>
-<li>Your cloud save: Runs, rank, Campaign progress, scores, Daily results, profile, settings and the weekly copies of it.</li>
+<li>Your friends' league record, with your results in the monthly Rooms season (you can also delete it at any time by switching off <strong>Share my league results</strong> on the league page).</li>
+<li>A record of your bests (your best score in each game and how many rounds you played this week) that an earlier version of the app may have stored; this version no longer offers it, so deleting your account is the way it goes.</li>
+<li>Your notification tokens: the short records, one for each phone you used, that let our server send you push notifications (and this phone's push token is forgotten).</li>
+<li>Your cloud save: coins, rank, your progress in the retired Campaign (if you had any), scores, Daily results, profile, settings and the weekly copies of it.</li>
 <li>Your sign-in record in Firebase Authentication (your user ID and the details Google passed on).</li>
 </ul>
 
@@ -54,9 +58,12 @@
 <ul>
 <li>A report that you sent about another player, or that someone sent about you, is kept for about 180 days so that we can keep the app safe and stop abuse.</li>
 <li>Today's counter of the requests, challenges and tournaments you started cannot be deleted on the same day (it stops the daily limit being reset). It holds internal account IDs only, including the last player you sent something to, and is removed automatically within a few days.</li>
+<li>Today's counters of the rooms and the live games you made stay as bare numbers (no room code) until they expire, about 2 days after the last room you made, so that the daily limits cannot be reset; it is then removed automatically, which can take about a further day. Your user ID also stays in the join count of each room you joined until that room expires, so that joins cannot be reset. If a service limit stops the room step of a deletion, your account is still deleted and what is left goes when it expires. The moves log of a Draft or Live auction names seats, not people, and is removed the same way when its room expires.</li>
 <li>If your account was banned, its user ID stays on the ban list as a record for handling abuse. It names no person.</li>
 <li>Tournament tables you played in keep your nickname and scores until the tournament is removed automatically, after about 60 days. A finished tournament you hosted stays for the others in the same way; one still running is cancelled and removed.</li>
 <li>A friend's copy of your friend link, and a request you sent, can remain until it expires.</li>
+<li>A notification token record is deleted by the app on a best-effort basis: if your phone could not reach our server at that moment, it can remain, and we delete it by hand when you write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>.</li>
+<li>A Bring a friend record that names you (who brought whom: the two user IDs, the room code and the time) is not deleted by the app; write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a> and we delete it by hand within 30 days.</li>
 <li>Something on another player's side that points to you, such as their own note that they once sent you a friend request, a friend link left over from an unfriend that did not finish, or a reaction they gave to a score of yours in a tournament (it sits in their own record and names no one in the app), can stay in their account until they remove it or the tournament runs out.</li>
 <li>Google may keep copies of deleted data in its own backups for a limited time under its own terms.</li>
 </ul>
@@ -64,25 +71,28 @@
 <h2>5. Data on your phone</h2>
 <p>Deleting your account does not remove what is saved on your phone, so the progress you made stays with you. To erase that too, or to erase a guest's progress, use one of these:</p>
 <ul>
-<li><strong>Reset stats:</strong> in the app go to <strong>Settings</strong>, then <strong>Preferences</strong>, and choose <strong>Reset stats</strong>. It erases scores, streaks, history, Daily results and unfinished games (your Runs, XP, rank, looks, name, avatar, preferences and Campaign progress are kept).</li>
+<li><strong>Reset stats:</strong> in the app go to <strong>Settings</strong>, then <strong>Preferences</strong>, and choose <strong>Reset stats</strong>. It erases scores, streaks, history, running totals, Daily results and unfinished games (your coins, XP, rank, looks, name, avatar and preferences are kept, and so is your progress in the retired Campaign if you had any). It also clears your History, the list of your last 200 rounds and rooms, which is kept on the phone only and never in your account.</li>
 <li><strong>Clear storage:</strong> in Android, open Settings, Apps, CricVeriyan, Storage, then <strong>Clear storage</strong> (the wording differs a little between phones).</li>
 <li><strong>Uninstall</strong> the app. This also removes your win, loss and draw record against each friend, which is kept on the phone only.</li>
 </ul>
 
 <h2>6. Purchases</h2>
-<p>Purchases are recorded by Google Play, not by the app or your CricVeriyan account, and the app never sees your payment details. To check each purchase once, our server keeps a record of it: a fingerprint of the purchase token, the product, the result and Google's order number and purchase time, with no name, e-mail address or account. That record belongs to the purchase, not to your account, so deleting your account does not delete it; to have the records of your purchases deleted, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>. Deleting your account does not delete a purchase from your Google account; use <strong>Settings, Store, Restore purchases</strong> in the app to get it back on the same Google account. Questions about a payment or a refund go to Google Play.</p>
+<p>Purchases are recorded by Google Play, not by the app or your CricVeriyan account, and the app never sees your payment details. To check each purchase once, our server keeps a record of it: a fingerprint of the purchase token, the product, the result and Google's order number and purchase time, with no name, e-mail address or account. That record belongs to the purchase, not to your account, so deleting your account does not delete it; to have the records of your purchases deleted, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>. Deleting your account does not delete a purchase from your Google account; use <strong>Settings, Store, Restore purchases</strong> in the app to get it back on the same Google account. Questions about a payment or a refund go to Google Play. On an iPhone, purchases are recorded by the App Store: our server keeps a code of each purchase, the product and the time, no name or e-mail address; restore them with the same Apple ID, and ask Apple about a payment or a refund.</p>
 
 <h2>7. Ads</h2>
-<p>The ads come from Google AdMob. We do not receive the data they use and cannot delete it. You can reset your advertising ID or opt out of ad personalisation in Android (Settings, Google, Ads), change your consent under <strong>Settings, Privacy and ad choices</strong> in the app where it appears, and manage your data in your Google account at <a href="https://myaccount.google.com" rel="noopener noreferrer">https://myaccount.google.com</a>. Buying <strong>Remove ads</strong> stops the app requesting ads.</p>
+<p>The ads come from Google AdMob. We do not receive the data they use and cannot delete it. You can reset your advertising ID or opt out of ad personalisation in Android (Settings, Google, Ads), change your consent under <strong>Settings, Privacy and ad choices</strong> in the app where it appears, and manage your data in your Google account at <a href="https://myaccount.google.com" rel="noopener noreferrer">https://myaccount.google.com</a>. A <strong>No ads</strong> pass, Plus or the old <strong>Remove ads</strong> stops the ads between games; an ad you choose to watch still plays.</p>
 
 <h2>8. Android backups</h2>
 <p>If you have switched on Android backup to your Google account, a copy of the app's saved data may exist there. It is separate from your CricVeriyan account. Remove it in your Google account's backup settings (Google Drive, Backups).</p>
 
 <h2>9. Crash reports and App Check</h2>
-<p>Crash reports go to Google Firebase Crashlytics and hold no account details, so deleting your account does not delete them; Google keeps them for 90 days and then starts deleting them. To stop sending them, switch off <strong>Settings, Preferences, Send crash reports</strong> in the app. App Check (Google Play Integrity) keeps nothing about you in our database.</p>
+<p>Crash reports go to Google Firebase Crashlytics and hold no account details, so deleting your account does not delete them; Google keeps them for 90 days and then starts deleting them. To stop sending them, switch off <strong>Settings, Preferences, Send crash reports</strong> in the app. App Check (Google Play Integrity, or Apple's App Attest on an iPhone) keeps nothing about you in our database.</p>
 
 <h2>10. Usage statistics</h2>
 <p>Usage statistics (if you left them on) go to Google Analytics for Firebase and are linked only to a random installation ID, not to your account, so deleting your account does not delete the ones already sent; they expire after 2 months. To stop them, switch off <strong>Settings, Preferences, Send usage statistics</strong> in the app, which also deletes what is still waiting on your phone (Reset stats and deleting your account in the app delete that too). To ask us to delete statistics already sent, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>.</p>
+
+<h2>11. Notifications</h2>
+<p>Notifications are off until you allow them. The app has no notification switches of its own: <strong>Settings, Notifications</strong> opens your phone's notification settings, where you can switch them off, on Android for each kind separately. If you are signed in and allowed notifications, a short record with your phone's push token is kept so that our server can send you push messages; it is deleted when you sign out on that phone or delete your account, as described in sections 3 and 4. Switching notifications off in your phone's settings stops them from showing but does not by itself delete that record.</p>
 
 <h2>Contact</h2>
 <p>If something here does not work for you, write to <a href="mailto:vinovish2026@gmail.com">vinovish2026@gmail.com</a>. We aim to reply within 30 days. The full details are in the <a href="privacy.html">privacy policy</a>.</p>

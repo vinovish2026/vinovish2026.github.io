@@ -19,6 +19,7 @@
 <h1>Join a room</h1>
 <p class="lead">You are invited to play a CricVeriyan round together. Only friends of the host can join.</p>
 <p>Room code: <strong id="code" class="code">in your message</strong></p>
+<p id="from" class="note" hidden></p>
 <p><a id="open" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Open in the app</a></p>
 <p><a id="play" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Get it on Google Play</a></p>
 <h2>How to join</h2>
@@ -31,7 +32,7 @@
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>This page sets no cookies and loads nothing from other sites. One small script on this page reads the room code from the address to show it and to put it in the two buttons; it sends nothing anywhere. The code goes to Google Play only if you tap Get it on Google Play, so the app can show the code after the install.</p>
+<p>This page sets no cookies and loads nothing from other sites. One small script on this page reads the room code (and the host's nickname, when the address has one) from the address to show them and to put them in the buttons; it sends nothing anywhere. The code goes to Google Play only if you tap Get it on Google Play, so the app can show the code after the install.</p>
 <p><a href="../privacy.html">Privacy policy</a></p>
 </div>
 </footer>
@@ -45,8 +46,16 @@
   document.getElementById("code").textContent = code;
   document.getElementById("play").href =
     "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
+  var f = /[?&]from=([^&#]*)/.exec(location.search);
+  var from = f && /^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(f[1]) ? f[1] : "";
+  if (from) {
+    var line = document.getElementById("from");
+    line.textContent = "Not friends yet? Add " + from + " in the app first.";
+    line.hidden = false;
+  }
   document.getElementById("open").href =
-    "intent://vinovish2026.github.io/join/?code=" + code + "#Intent;scheme=https;package=" + pkg + ";end";
+    "intent://vinovish2026.github.io/join/?code=" + code + (from ? "&from=" + from : "") +
+    "#Intent;scheme=https;package=" + pkg + ";end";
 })();
 </script>
 </body>
