@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Join a room - CricVeriyan</title>
-<meta name="description" content="An invitation to a CricVeriyan room. Open the app, or get it on Google Play.">
+<meta name="description" content="An invitation to a CricVeriyan room, or a friend's code. Open the app, or get it on Google Play.">
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="../style.css">
 </head>
@@ -16,46 +16,105 @@
 </div>
 </header>
 <main id="main" class="wrap">
+<div id="room">
 <h1>Join a room</h1>
 <p class="lead">You are invited to play a CricVeriyan round together. Only friends of the host can join.</p>
 <p>Room code: <strong id="code" class="code">in your message</strong></p>
 <p id="from" class="note" hidden></p>
 <p><a id="open" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Open in the app</a></p>
 <p><a id="play" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Get it on Google Play</a></p>
+<p><a class="button" href="https://apps.apple.com/app/id6838015446">Download on the App Store</a></p>
 <h2>How to join</h2>
 <ol>
-<li>Install CricVeriyan from Google Play and sign in with Google.</li>
+<li>Install CricVeriyan from Google Play or the App Store and sign in.</li>
 <li>Become friends with the host in the app (Friends, Add a friend, their nickname).</li>
-<li>Tap Play together, then Join with code, and type the room code.</li>
+<li>On Home, tap Join With Code, and type the room code.</li>
 </ol>
 <p class="note">A room lives a few minutes. If it has started or closed, ask the host for a new code.</p>
+</div>
+<div id="refer" hidden>
+<h1>Join me on CricVeriyan</h1>
+<p class="lead">Use my code and get 10,000 coins.</p>
+<p>Code: <strong id="refcode" class="code"></strong></p>
+<p id="reffrom" class="note" hidden></p>
+<p><a id="refopen" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Open in the app</a></p>
+<p><a id="refplay" class="button" href="https://play.google.com/store/apps/details?id=app.statveriyan.stats">Get it on Google Play</a></p>
+<p><a class="button" href="https://apps.apple.com/app/id6838015446">Download on the App Store</a></p>
+<h2>How to join</h2>
+<ol>
+<li>Install CricVeriyan from Google Play or the App Store.</li>
+<li>Open the app.</li>
+<li>On the first page, tap Have a friend's code? and enter the code. After an install from Get it on Google Play, it fills itself in.</li>
+</ol>
+<p class="note">A code is for new players and pays once.</p>
+</div>
 </main>
 <footer class="foot">
 <div class="wrap">
-<p>This page sets no cookies and loads nothing from other sites. One small script on this page reads the room code (and the host's nickname, when the address has one) from the address to show them and to put them in the buttons; it sends nothing anywhere. The code goes to Google Play only if you tap Get it on Google Play, so the app can show the code after the install.</p>
+<p>This page sets no cookies and loads nothing from other sites. One small script on this page reads the room code or a friend's code (and the nickname, when the address has one) from the address to show them and to put them in the buttons; it sends nothing anywhere. The code goes to Google Play only if you tap Get it on Google Play, so the app can show or fill in the code after the install.</p>
 <p><a href="../privacy.html">Privacy policy</a></p>
 </div>
 </footer>
 <script>
 (function () {
-  var m = /[?&]code=([^&#]*)/.exec(location.search);
-  var code = m ? decodeURIComponent(m[1]).toUpperCase() : "";
-  if (!/^[2-9A-HJKMNP-Z]{6}$/.test(code)) return;
   var pkg = "app.statveriyan.stats";
-  var referrer = "utm_source=cricveriyan&utm_medium=room_invite&room=" + code.toLowerCase();
-  document.getElementById("code").textContent = code;
-  document.getElementById("play").href =
-    "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
   var f = /[?&]from=([^&#]*)/.exec(location.search);
   var from = f && /^[A-Za-z][A-Za-z0-9_]{2,15}$/.test(f[1]) ? f[1] : "";
-  if (from) {
-    var line = document.getElementById("from");
-    line.textContent = "Not friends yet? Add " + from + " in the app first.";
-    line.hidden = false;
+
+  // A room invitation (?code=), exactly as before.
+  function room() {
+    var m = /[?&]code=([^&#]*)/.exec(location.search);
+    var code = m ? decodeURIComponent(m[1]).toUpperCase() : "";
+    if (!/^[2-9A-HJKMNP-Z]{6}$/.test(code)) return false;
+    var referrer = "utm_source=cricveriyan&utm_medium=room_invite&room=" + code.toLowerCase();
+    document.getElementById("code").textContent = code;
+    document.getElementById("play").href =
+      "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
+    if (from) {
+      var line = document.getElementById("from");
+      line.textContent = "Not friends yet? Add " + from + " in the app first.";
+      line.hidden = false;
+    }
+    document.getElementById("open").href =
+      "intent://vinovish2026.github.io/join/?code=" + code + (from ? "&from=" + from : "") +
+      "#Intent;scheme=https;package=" + pkg + ";end";
+    return true;
   }
-  document.getElementById("open").href =
-    "intent://vinovish2026.github.io/join/?code=" + code + (from ? "&from=" + from : "") +
-    "#Intent;scheme=https;package=" + pkg + ";end";
+
+  // A friend's code (?ref=): 8 characters of the code alphabet, any case, hyphen optional (K7Q2-MX4R).
+  function refer() {
+    var m = /[?&]ref=([^&#]*)/.exec(location.search);
+    var raw = "";
+    try { raw = m ? decodeURIComponent(m[1]).toUpperCase() : ""; } catch (e) { raw = ""; }
+    var r = /^([2-9A-HJKMNP-Z]{4})-?([2-9A-HJKMNP-Z]{4})$/.exec(raw);
+    if (!r) return false;
+    var ref = r[1] + r[2];
+    var referrer = "utm_source=cricveriyan&utm_medium=referral&ref=" + ref;
+    document.title = "Join me on CricVeriyan";
+    document.getElementById("room").hidden = true;
+    document.getElementById("refer").hidden = false;
+    document.getElementById("refcode").textContent = r[1] + "-" + r[2];
+    document.getElementById("refplay").href =
+      "https://play.google.com/store/apps/details?id=" + pkg + "&referrer=" + encodeURIComponent(referrer);
+    if (from) {
+      var line = document.getElementById("reffrom");
+      line.textContent = "From " + from + ".";
+      line.hidden = false;
+    }
+    document.getElementById("refopen").href =
+      "intent://vinovish2026.github.io/join/?ref=" + ref + (from ? "&from=" + from : "") +
+      "#Intent;scheme=https;package=" + pkg + ";end";
+    return true;
+  }
+
+  if (!room()) refer();
+
+  // An iPhone cannot use the Android buttons: leave only the App Store one there.
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) {
+    ["open", "play", "refopen", "refplay"].forEach(function (id) {
+      document.getElementById(id).parentNode.hidden = true;
+    });
+  }
 })();
 </script>
 </body>
