@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.vinod.phrasey",
+      "sha256_cert_fingerprints": [
+        "06:83:D1:AE:9C:BF:C1:62:89:6D:AB:DF:AF:32:75:FB:FB:7C:90:06:D3:BD:E0:47:28:7E:B1:1E:58:38:82:BA"
+      ]
+    }
+  }
+]

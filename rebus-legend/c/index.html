@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>A friend challenged you: Rebus Legend</title>
+<meta name="description" content="Solve the same picture puzzle and beat your friend.">
+<!-- Link previews (WhatsApp and others) run no scripts, so these are the same for every challenge. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rebus Legend">
+<meta property="og:title" content="Can you beat me at this puzzle?">
+<meta property="og:description" content="Tap to play the same picture puzzle in Rebus Legend.">
+<meta property="og:image" content="https://vinovish2026.github.io/rebus-legend/c/preview.png">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<!-- The page of a challenge link (app/lib/app/challenge_link.dart): https://<site>/rebus-legend/c/?c=RL-XXXXX-XXXXX.
+     With the app the phone opens the puzzle and nobody sees this page. It is for a friend without the app, and for a
+     phone that opened the browser anyway. No server, cookies, analytics or requests to anybody else. -->
+<style>
+:root { --bg:#FBF6EC; --card:#FFFFFF; --ink:#1C1850; --soft:#5B5776; --act:#1C1850; --on:#FFFFFF; --line:#E4DAC8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#15132F; --card:#211E45; --ink:#F6F1E7; --soft:#BDB8D6; --act:#F3C97A; --on:#1C1850; --line:#3A3666; } }
+* { box-sizing:border-box; }
+body { margin:0 auto; max-width:26rem; padding:max(32px, env(safe-area-inset-top)) 20px 48px; background:var(--bg); color:var(--ink);
+  font:17px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; text-align:center; }
+.icon { width:84px; height:84px; border-radius:20px; }
+h1 { font-size:1.7rem; line-height:1.2; margin:16px 0 6px; }
+p { margin:0 0 10px; }
+.soft { color:var(--soft); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; margin:20px 0; }
+.score { font-size:1.35rem; font-weight:700; margin:0; }
+.btn { display:block; width:100%; margin:12px 0 0; padding:15px 18px; border-radius:14px; font:inherit; font-weight:700; text-decoration:none;
+  background:var(--act); color:var(--on); border:2px solid var(--act); }
+.btn.line { background:transparent; color:var(--ink); border-color:var(--line); }
+.btn.soon { background:transparent; color:var(--soft); border-color:var(--line); }
+.small { font-size:.9rem; color:var(--soft); margin-top:22px; }
+.code { font-family:ui-monospace, Menlo, Consolas, monospace; font-weight:700; color:var(--ink); white-space:nowrap; }
+a { color:inherit; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<img class="icon" src="icon.png" alt="" width="84" height="84">
+<h1>A friend challenged you</h1>
+<p class="soft">Same picture puzzle. Fewer hints wins, then the shorter time.</p>
+<div class="card" id="score-card" hidden>
+  <p class="soft">Your friend solved it with</p>
+  <p class="score" id="score"></p>
+</div>
+<p id="broken" hidden>This link is not complete. Ask your friend to send it again.</p>
+<a class="btn" id="open" hidden>Play it in Rebus Legend</a>
+<div id="get"></div>
+<p class="small" id="again">New to Rebus Legend? Get the app first, then tap your friend's link again. It opens this puzzle.</p>
+<p class="small" id="type" hidden>If the button does nothing, open the app, tap Enter code on Home and type <span class="code" id="code"></span></p>
+<p class="small"><a href="../">Privacy</a></p>
+<script>
+(function () {
+  'use strict';
+  // OWNER: at the public release put the two store addresses here. Empty = "Coming soon".
+  var PLAY = '';       // https://play.google.com/store/apps/details?id=com.vinod.phrasey
+  var APP_STORE = '';  // https://apps.apple.com/app/id<number>
+
+  var ABC = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+  function $(id) { return document.getElementById(id); }
+  // The same reading as ChallengeCode.read in app/lib/core/controller/challenge_controller.dart.
+  function read(text) {
+    var m = /^RL[-\s]*([0-9A-Z]{5})[-\s]*([0-9A-Z]{5})$/i.exec(text.trim());
+    if (!m) return null;
+    var s = (m[1] + m[2]).toUpperCase().replace(/O/g, '0').replace(/[IL]/g, '1');
+    var v = s.split('').map(function (c) { return ABC.indexOf(c); });
+    if (v.indexOf(-1) >= 0) return null;
+    var c = 7;
+    for (var i = 0; i < 9; i++) c = (c * 3 + v[i] * (2 * i + 1)) % 31;
+    if (c !== v[9]) return null;
+    return { code: 'RL-' + s.slice(0, 5) + '-' + s.slice(5), hints: v[6] >> 2, secs: (v[6] & 3) << 10 | v[7] << 5 | v[8] };
+  }
+  var ua = navigator.userAgent, android = /Android/i.test(ua);
+  var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  var got = read(new URLSearchParams(location.search).get('c') || '');
+  if (!got) {
+    $('broken').hidden = false;
+    $('again').hidden = true;
+  } else {
+    var h = got.hints, t = Math.floor(got.secs / 60) + ':' + ('0' + got.secs % 60).slice(-2);
+    $('score').textContent = (h === 0 ? 'no hints' : h === 1 ? '1 hint' : h + ' hints') + ' in ' + t;
+    $('score-card').hidden = false;
+    $('code').textContent = got.code;
+    if (android || ios) {
+      $('open').href = android
+        ? 'intent://c/?c=' + got.code + '#Intent;scheme=rebuslegend;package=com.vinod.phrasey;' + (PLAY ? 'S.browser_fallback_url=' + encodeURIComponent(PLAY) + ';' : '') + 'end'
+        : 'rebuslegend://c/?c=' + got.code;
+      $('open').hidden = false;
+      $('type').hidden = false;
+    }
+  }
+  function store(name, url) {
+    var b = document.createElement(url ? 'a' : 'span');
+    b.className = 'btn ' + (url ? 'line' : 'soon');
+    b.textContent = url ? 'Get it on ' + name : name.replace(/^the /, '') + ': coming soon';
+    if (url) b.href = url;
+    $('get').appendChild(b);
+  }
+  if (!ios) store('Google Play', PLAY);
+  if (!android) store('the App Store', APP_STORE);
+})();
+</script>
+</body>
+</html>
