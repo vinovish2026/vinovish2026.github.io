@@ -5,7 +5,8 @@
       "namespace": "android_app",
       "package_name": "com.vinod.phrasey",
       "sha256_cert_fingerprints": [
-        "06:83:D1:AE:9C:BF:C1:62:89:6D:AB:DF:AF:32:75:FB:FB:7C:90:06:D3:BD:E0:47:28:7E:B1:1E:58:38:82:BA"
+        "06:83:D1:AE:9C:BF:C1:62:89:6D:AB:DF:AF:32:75:FB:FB:7C:90:06:D3:BD:E0:47:28:7E:B1:1E:58:38:82:BA",
+        "F3:06:C0:8F:A7:79:80:D7:5C:07:0D:77:3A:FE:9F:55:A0:BC:30:F5:7A:31:4F:E3:D7:46:E5:97:71:36:10:DB"
       ]
     }
   }
